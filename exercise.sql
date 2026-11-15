@@ -145,7 +145,6 @@ age INT CHECK (age >= 18),
 emp_id INT PRIMARY KEY
 );
 
-
 ## KEYS
 
 CREATE TABLE departments (
