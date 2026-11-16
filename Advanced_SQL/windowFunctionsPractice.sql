@@ -531,7 +531,6 @@ INSERT INTO orders VALUES
 (111, 4, '2026-03-02', 6000),
 (112, 5, '2026-03-10', 4000);
 
-
 -- 1) Find every order along with the total amount spent by that customer.
 
 SELECT c.customer_name, o.order_date, o.order_value , o.customer_total_spending AS customer_total_spending
@@ -598,7 +597,6 @@ FROM (
 ) o
 JOIN customers c
 ON o.customer_id=c.customer_id;
-
 
 -- 6) Find the top 2 orders of every customer, including ties.
 
