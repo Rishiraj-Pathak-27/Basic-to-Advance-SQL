@@ -151,6 +151,7 @@ DESCRIBE orders;
 SELECT * FROM order_items;
 DESCRIBE order_items;
 
+
 -- -------------------------------------------------------
 
 -- JOIN's
@@ -1123,7 +1124,38 @@ FROM products p;
 
 # 13) Find the total inventory value across all products.
 
+SELECT SUM(p.unit_price * p.stock_qty) AS total_intentory_price
+FROM products p;
 
+# 14) Calculate an order's average item value as total_amount divided by total quantity in that order.
+
+SELECT o.order_id, 
+	   (o.total_amount/SUM(oi.quantity)) AS order_avg_item_value
+FROM orders o
+LEFT JOIN order_items oi
+ON o.order_id = oi.order_id
+GROUP BY o.order_id;
+
+# 15) Find the average number of items per completed order.
+
+SELECT AVG(order_quantity) AS avg_items
+FROM (
+	SELECT o.order_id,
+		   SUM(oi.quantity) AS order_quantity
+	FROM orders o
+	JOIN order_items oi
+    ON o.order_id = oi.order_id
+    WHERE o.order_status = 'Delivered'
+    GROUP BY o.order_id
+) o2;
+
+# 16) Find products where current inventory value is below 30000.
+
+SELECT p.product_id,
+	   p.product_name,
+	   (p.unit_price * p.stock_qty) AS current_inventory_price
+FROM products p
+WHERE (p.unit_price * p.stock_qty) < 30000;
 
 
 
