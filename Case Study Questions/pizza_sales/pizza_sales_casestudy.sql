@@ -211,6 +211,45 @@ ON p.pizza_id = od.pizza_id
 GROUP BY pt.category
 ORDER BY total_quantity_ordered DESC;
 
+# 2) Determine the distribution of orders by hour of the day.
 
+SELECT HOUR(o.time),
+	   COUNT(o.order_id) AS total_orders
+FROM orders o
+GROUP BY HOUR(o.time)
+ORDER BY total_orders DESC;
 
+# 3) Join relevant tables to find the category-wise distribution of pizzas.
+
+SELECT pt.category,
+	   COUNT(pt.name)
+FROM pizza_types pt
+GROUP BY pt.category;
+
+# 4) Group the orders by date and calculate the average number of pizzas ordered per day.
+
+SELECT ROUND(AVG(per_day_sales),0) avg_orders_per_day
+FROM (
+SELECT o.date,
+	   SUM(od.quantity) AS per_day_sales
+FROM orders o
+JOIN order_details od
+ON o.order_id = od.order_id
+GROUP BY o.date) o2;
+
+# 5) Determine the top 3 most ordered pizza types based on revenue.
+
+SELECT * FROM pizzas;
+
+SELECT pt.name,
+	   SUM(p.price * od.quantity) AS revenue,
+       COUNT(od.quantity) AS total_pizzas_sold
+FROM pizza_types pt
+JOIN pizzas p
+ON pt.pizza_type_id = p.pizza_type_id
+JOIN order_details od
+ON p.pizza_id = od.pizza_id
+GROUP BY pt.name
+ORDER BY revenue DESC
+LIMIT 3;
 
