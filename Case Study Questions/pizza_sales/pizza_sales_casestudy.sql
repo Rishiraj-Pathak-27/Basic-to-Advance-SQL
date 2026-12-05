@@ -253,3 +253,171 @@ GROUP BY pt.name
 ORDER BY revenue DESC
 LIMIT 3;
 
+-- ----------------------------------------------------------------------------------------
+
+# Advance Questions
+
+-- 1) Calculate the percentage contribution of each pizza type to total revenue.
+
+# contribution = (revenue of each pizza type/total revenue)*100
+
+## query for each pizza
+
+-- revenue of each pizza type
+SELECT pt.name,
+	   ROUND(SUM(p.price * od.quantity),2) AS type_revenue
+FROM pizza_types pt
+JOIN pizzas p
+ON pt.pizza_type_id = p.pizza_type_id
+JOIN order_details od
+ON p.pizza_id = od.pizza_id
+GROUP BY pt.name;
+
+-- total revenue
+SELECT ROUND(SUM(p.price * od.quantity),2) AS total_revenue
+FROM pizzas p
+JOIN order_details od
+ON p.pizza_id = od.pizza_id;
+
+-- final query
+
+SELECT type_rev.name,
+	   type_rev.type_revenue,
+       total_rev.total_revenue,
+       ROUND((type_rev.type_revenue/total_rev.total_revenue)*100,2) AS contribution
+FROM (
+	SELECT pt.name,
+	   ROUND(SUM(p.price * od.quantity),2) AS type_revenue
+	FROM pizza_types pt
+	JOIN pizzas p
+	ON pt.pizza_type_id = p.pizza_type_id
+	JOIN order_details od
+	ON p.pizza_id = od.pizza_id
+	GROUP BY pt.name
+) type_rev
+CROSS JOIN (
+	SELECT ROUND(SUM(p.price * od.quantity),2) AS total_revenue
+    FROM pizzas p
+    JOIN order_details od
+    ON p.pizza_id = od.pizza_id
+) total_rev;
+
+# OR using window function
+
+SELECT pt.name,
+	   ROUND(SUM(p.price * od.quantity),2) AS type_revenue,
+       ROUND(SUM(SUM(p.price * od.quantity)) OVER(), 2) AS total_revenue,
+       ROUND(SUM(p.price * od.quantity) * 100 / SUM(SUM(p.price * od.quantity)) OVER(), 2) AS contribution
+FROM pizza_types pt
+JOIN pizzas p
+ON pt.pizza_type_id = p.pizza_type_id
+JOIN order_details od
+ON p.pizza_id = od.pizza_id
+GROUP BY pt.name;
+
+## query for each pizza category
+-- normal method
+
+SELECT type_rev.category,
+	   type_rev.type_revenue,
+       total_rev.total_revenue,
+       ROUND((type_rev.type_revenue / total_rev.total_revenue) * 100,2) AS contribution
+FROM ( 
+	SELECT pt.category,
+		   ROUND(SUM(p.price * od.quantity),2) AS type_revenue
+	FROM pizza_types pt
+    JOIN pizzas p
+    ON pt.pizza_type_id = p.pizza_type_id
+    JOIN order_details od
+    ON p.pizza_id = od.pizza_id
+    GROUP BY pt.category
+) type_rev
+CROSS JOIN(
+	SELECT ROUND(SUM(p.price * od.quantity),2) AS total_revenue
+    FROM pizzas p
+    JOIN order_details od
+    ON p.pizza_id = od.pizza_id
+)total_rev;
+
+DESCRIBE pizza_types;
+
+-- using window function
+
+SELECT pt.category,
+	   ROUND(SUM(p.price * od.quantity),2) AS type_revenue,
+       ROUND(SUM(SUM(p.price * od.quantity)) OVER(),2) AS total_revenue,
+       ROUND(
+			 (SUM(p.price * od.quantity) * 100) / SUM(SUM(p.price * od.quantity)) OVER(), 2
+       ) contribution
+FROM pizza_types pt
+JOIN pizzas p
+ON pt.pizza_type_id = p.pizza_type_id
+JOIN order_details od
+ON p.pizza_id = od.pizza_id
+GROUP BY pt.category;
+
+-- 2) Analyze the cumulative(running total) revenue generated over time.
+-- eg.
+
+# 300  300
+# 200  500
+# 100  600
+# 1500 2100 
+
+SELECT o.date,
+	   ROUND(SUM(p.price * od.quantity),2) AS revenue,
+	   ROUND(SUM(SUM(p.price * od.quantity)) OVER(ORDER BY o.date),2) AS cumulative_revenue
+FROM orders o
+JOIN order_details od
+ON o.order_id = od.order_id
+JOIN pizzas p
+ON od.pizza_id = p.pizza_id
+GROUP BY o.date
+ORDER BY o.date;
+
+# OR
+
+SELECT rev.date,
+	   ROUND(rev.revenue,2) AS revenue,
+       ROUND(SUM(SUM(rev.revenue)) OVER(ORDER BY rev.date),2) AS cumulative_revenue
+FROM (
+SELECT o.date,
+	   SUM(p.price * od.quantity) AS revenue
+FROM orders o
+JOIN order_details od
+ON o.order_id = od.order_id
+JOIN pizzas p
+ON od.pizza_id = p.pizza_id
+GROUP BY o.date
+) rev
+GROUP BY rev.date
+ORDER BY rev.date;
+
+-- 3) Determine the top 3 most ordered pizza types based on revenue for each pizza category.
+
+SELECT top_three.name,
+	   top_three.category,
+       top_three.type_revenue,
+       top_three.rnk
+FROM 
+(
+SELECT type_rev.name,
+	   type_rev.category,
+	   ROUND(type_rev.type_revenue,2) AS type_revenue,
+       RANK() OVER w AS rnk 
+FROM 
+(
+	SELECT pt.name,
+		   pt.category,
+		   SUM(p.price * od.quantity) AS type_revenue
+	FROM pizza_types pt
+	JOIN pizzas p
+	ON pt.pizza_type_id = p.pizza_type_id
+	JOIN order_details od
+	ON p.pizza_id = od.pizza_id
+	GROUP BY pt.name,pt.category
+) type_rev
+WINDOW w AS (PARTITION BY type_rev.category
+            ORDER BY type_rev.type_revenue DESC)) AS top_three
+WHERE top_three.rnk <= 3;
+
