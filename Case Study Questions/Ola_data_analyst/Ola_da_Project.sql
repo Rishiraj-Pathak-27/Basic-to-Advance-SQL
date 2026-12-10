@@ -200,4 +200,5 @@ CREATE VIEW incomplete_rides AS
 FROM bookings b
 WHERE b.Incomplete_Rides = 'Yes');
 
+
 SELECT * FROM incomplete_rides;
