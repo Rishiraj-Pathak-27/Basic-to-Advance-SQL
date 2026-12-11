@@ -484,7 +484,6 @@ FROM (
 JOIN departments d
 ON e.department_id=d.department_id;
 
-
 #############################################################################################################################
 ## Scenario based questions
 
