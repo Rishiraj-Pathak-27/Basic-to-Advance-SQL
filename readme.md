@@ -140,30 +140,134 @@ USE sql_practice;
 ## 📂 Repository Structure
 
 ```
+├── 📁 Advanced_SQL
+│   ├── 📁 01_real_world_advance_set
+│   │   ├── 📝 01.md
+│   │   └── 📄 advancedPracticeWorksheetMix_1.sql
+│   ├── 📁 02_advance_window_function_set
+│   │   └── 📄 advanceWindowFunctionsPractice_1.sql
+│   ├── 📄 Window_Functions.sql
+│   ├── 📄 advanceWindowFunctions.sql
+│   ├── 📄 caseStatements.sql
+│   ├── 📄 caseStudyPractice.sql
+│   ├── 📄 date_functions.sql
+│   ├── 📄 windowFunctionsPractice.sql
+│   ├── 📄 windowFunctionsPractice_1.sql
+│   ├── 📄 windowFunctionsPractice_ecommerce.sql
+│   ├── 📄 windowFunctionsPractice_logistics&delivery.sql
+│   ├── 📄 windowFunctionsPractice_salesperformance.sql
+│   └── 📄 windowFunctionsPractice_warehouseInventory.sql
+├── 📁 Case Study Questions
+│   ├── 📁 Ola_data_analyst
+│   │   ├── 📁 dataset
+│   │   │   └── 📄 Bookings-70000-Rows - July.csv
+│   │   ├── 📕 OLA-Data-Analyst-Project-1.pdf
+│   │   ├── 📄 Ola_da_Project.sql
+│   │   └── 📝 questions.md
+│   ├── 📁 Retail_Analysis
+│   │   ├── 📁 dataset
+│   │   │   ├── 📁 clean_dataset
+│   │   │   │   └── 📄 cleaned_retail_dataset.csv
+│   │   │   └── 📄 SQL - Retail Sales Analysis_utf .csv
+│   │   └── 📄 retail_project.sql
+│   └── 📁 pizza_sales
+│       ├── 📁 dataset
+│       │   ├── 📄 order_details.csv
+│       │   ├── 📄 orders.csv
+│       │   ├── 📄 pizza_types.csv
+│       │   └── 📄 pizzas.csv
+│       ├── 🖼️ image.png
+│       ├── 📄 pizza_sales.txt
+│       ├── 📄 pizza_sales_casestudy.sql
+│       └── 📝 schema_conn.md
 ├── 📁 Handbook & Code
 │   ├── 📄 01_createusertable.sql
 │   ├── 📄 02_insertdata.sql
 │   ├── 📄 03_foreignkey.sql
 │   ├── 📄 04_addadmin.sql
 │   ├── 📄 05_log_table.sql
-│   └── 📕 MySQL Handbook.pdf
+│   ├── 📕 MySQL Handbook.pdf
+│   └── 📄 promotions.csv
+├── 📁 Leetcode
+│   ├── 📄 analyzeSubscriptionConversion.sql
+│   ├── 📄 avgSellingPrice.sql
+│   ├── 📄 avgTimeOfProcessPerMachine.sql
+│   ├── 📄 bankAccountSummaryII.sql
+│   ├── 📄 bigCountries.sql
+│   ├── 📄 calculateSpecialBonus.sql
+│   ├── 📄 capitalGainLoss.sql
+│   ├── 📄 countSalaryCategories.sql
+│   ├── 📄 custWhoVisitedButNotMadeTrans.sql
+│   ├── 📄 customerLargestOrder.sql
+│   ├── 📄 customerReferee.sql
+│   ├── 📄 dailyLeads&Partners.sql
+│   ├── 📄 dnaPatternRecognition.sql
+│   ├── 📄 empBonus.sql
+│   ├── 📄 empSalGreaterThanManager.sql
+│   ├── 📄 employeesWithMissingInformation.sql
+│   ├── 📄 groupedSoldProdByDate.sql
+│   ├── 📄 invalidTweets.sql
+│   ├── 📄 latestLoginIn2020.sql
+│   ├── 📄 listProductsOrderedInPeriod.sql
+│   ├── 📄 managersWithAtleast5DirectReports.sql
+│   ├── 📄 notBoringMovies.sql
+│   ├── 📄 percentageOfUserAttendContest.sql
+│   ├── 📄 primaryDeptForEachEmp.sql
+│   ├── 📄 productSalesAnalysisI.sql
+│   ├── 📄 projectEmployeesI.sql
+│   ├── 📄 queriesQuality&Percentage.sql
+│   ├── 📄 rankScores.sql
+│   ├── 📄 rearrangeProductTable.sql
+│   ├── 📄 recyclable&LowFatProducts.sql
+│   ├── 📄 reformatDeptTable.sql
+│   ├── 📄 replaceEmpIdWithUniqueIdentifier.sql
+│   ├── 📄 risingTemperature.sql
+│   ├── 📄 secondHighestSalary.sql
+│   ├── 📄 swapSexOfEmployees.sql
+│   ├── 📄 topTravellers.sql
+│   ├── 📄 totalTimeSpentByEachEmployee.sql
+│   ├── 📄 uniqueSubjectByEachTeacher.sql
+│   └── 📄 userActForPastThirtyDaysI.sql
 ├── 📁 assignments
+│   ├── 📁 advanced_real_world_practice_set
+│   │   └── 📕 Advanced_SQL_Real_World_Practice_Worksheet_Updated_Data.pdf
+│   ├── 📁 advanced_window_functions_practice_set
+│   │   └── 📕 Advanced_Window_Functions_Assignment.pdf
+│   ├── 📕 QuickShip_SQL_Assignment.pdf
+│   ├── 📕 SQL_CASE_Statements_Assignment.pdf
+│   ├── 📕 SQL_Master_Worksheet_Updated.pdf
+│   ├── 📕 SQL_Practice_With_Data.pdf
+│   ├── 📕 SQL_Window_Functions_Practice_Assignment.pdf
+│   ├── 📕 ZS_SQL_Practice_Worksheet.pdf
 │   ├── 📝 assignments.md
 │   ├── 📕 sql_assignment.pdf
 │   └── 📕 sql_views_assignment.pdf
+├── 📄 1.mwb
+├── 📄 Indexes.sql
 ├── 📄 Joins.sql
 ├── 📄 Keys.sql
+├── 📄 Revision_Practice_SQL.sql
 ├── 📄 SubQueries.sql
 ├── 📄 Views.sql
 ├── 📄 aggregateFunctions.sql
-├── 📄 constraints.sql
+├── 📄 assignment.sql
+├── 📄 caseStudyPractice.sql
+├── 📄 classroom.sql
+├── 📄 clauses.sql
+├── 📄 college.sql
+├── 📄 collegeTwo.sql
 ├── 📄 companyDatabase.sql
+├── 📄 constraints.sql
+├── 📄 database_related_queries.sql
 ├── 📄 exercise.sql
+├── 📄 exerciseClausesAlter.sql
+├── 📄 hospital.sql
 ├── 📄 joinsExercise.sql
 ├── 📄 operators.sql
 ├── 📄 project.sql
 ├── 📄 questions.sql
 ├── 📝 readme.md
+├── 📄 revisitingSQL.sql
 └── 📄 table_related_queries.sql
 ```
 
