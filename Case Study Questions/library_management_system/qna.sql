@@ -175,3 +175,6 @@ FROM issued_status i
 LEFT JOIN return_status r
 ON i.issued_id = r.issued_id
 WHERE r.issued_id IS NULL;
+
+-- end of project
+
