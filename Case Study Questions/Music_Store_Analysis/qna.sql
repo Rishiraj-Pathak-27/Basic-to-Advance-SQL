@@ -210,7 +210,43 @@ ON ab.artist_id = a.artist_id
 GROUP BY customer_name, a.name
 ORDER BY customer_spend DESC;
 
--- 2. We want to find out the most popular music Genre for each country. We determine the most popular genre as the genre with the highest amount of purchases. Write a query
--- that returns each country along with the top Genre. 
+-- 2. We want to find out the most popular music Genre for each country. We determine the most popular genre as the genre with the highest amount of purchases.
+-- Write a query that returns each country along with the top Genre. 
 -- For countries where the maximum number of purchases is shared return all Genres
 
+-- this question can be solved using CTE
+
+WITH max_purchases
+AS
+(
+SELECT c.country,
+	   g.name,
+       COUNT(*) AS purchases
+FROM customer c
+JOIN invoice i
+ON c.customer_id = i.customer_id
+JOIN invoice_line il
+ON i.invoice_id = il.invoice_id
+JOIN track t
+ON il.track_id = t.track_id
+JOIN genre g
+ON t.genre_id = g.genre_id
+GROUP BY c.country, g.genre_id, g.name
+),
+
+ranked_genres
+AS
+(
+SELECT *,
+	   RANK() OVER(
+			  PARTITION BY country
+              ORDER BY purchases DESC
+       ) AS rnk
+FROM max_purchases
+)
+SELECT country,
+	   name,
+       purchases
+FROM ranked_genres
+WHERE rnk = 1
+ORDER BY country;
