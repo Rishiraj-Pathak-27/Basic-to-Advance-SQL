@@ -250,3 +250,51 @@ SELECT country,
 FROM ranked_genres
 WHERE rnk = 1
 ORDER BY country;
+
+-- 3. Write a query that determines the customer that has spent the most on music for each country. 
+-- Write a query that returns the country along with the top customer and how much they spent.
+-- For countries where the top amount spent is shared, provide all customers who spent this amount.
+
+-- expected attributes (country		top_customer	 spent)
+
+WITH top_customer_spent
+AS
+(
+SELECT DISTINCT c.country,
+       CONCAT(c.first_name,' ',c.last_name) AS customer_name,
+       ROUND(SUM(il.quantity * il.unit_price),2) AS customer_spend
+FROM customer c
+JOIN invoice i
+ON c.customer_id = i.customer_id
+JOIN invoice_line il
+ON i.invoice_id = il.invoice_id
+GROUP BY 1,2
+ORDER BY customer_spend DESC
+),
+
+ranked_cust_spend
+AS
+(
+SELECT *,
+	   RANK() OVER(
+			  PARTITION BY c.country
+              ORDER BY c.customer_spend DESC
+       ) AS rnk
+FROM top_customer_spent c
+)
+
+SELECT c.country,
+       c.customer_name,
+       c.customer_spend
+FROM ranked_cust_spend c
+WHERE c.rnk = 1;
+
+
+
+
+	   
+
+
+
+
+
